@@ -1,3 +1,20 @@
-build*
-.vscode
-.conda_zxc.sh
+# Build outputs
+build/
+build-*/
+dist/
+*.egg-info/
+*.so
+*.dylib
+*.dll
+*.pyd
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
