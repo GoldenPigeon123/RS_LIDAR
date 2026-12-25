@@ -116,5 +116,6 @@ pytest -v
 
 <img src="./doc/img/RobosenseLogo.png" alt="RoboSense Logo" width="220" />
 
+- **Authors**: Zhang Zhongqian (张忠谦), Li Huaiyuan (李怀苑) · Contact: `2789632062@qq.com`
 - Maintained by the **Point Cloud Team, Lab 9106, Zhejiang University of Finance & Economics** ([GitHub](https://github.com/GoldenPigeon123)).
 - Built on RoboSense's official [rs_driver](https://github.com/RoboSense-LiDAR/rs_driver) under the **BSD 3-Clause License**. See [LICENSE](./LICENSE).

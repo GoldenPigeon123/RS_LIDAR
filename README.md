@@ -173,5 +173,6 @@ pytest -v
 
 <img src="./doc/img/RobosenseLogo.png" alt="RoboSense Logo" width="220" />
 
+- **作者**：张忠谦、李怀苑（联系邮箱：`2789632062@qq.com`）
 - 本仓库由**浙江财经大学信息技术与人工智能学院 9106 实验室点云组**维护（[GitHub](https://github.com/GoldenPigeon123)）。
 - 底层驱动集成自 RoboSense 官方 [rs_driver](https://github.com/RoboSense-LiDAR/rs_driver)，遵循 **BSD 3-Clause** 许可证，详见 [LICENSE](./LICENSE)。

@@ -9,6 +9,10 @@ description = "Lightweight, PCL-free Python and C++ reader for RoboSense LiDARs 
 readme = "README.md"
 requires-python = ">=3.9"
 license = { text = "BSD-3-Clause" }
+authors = [
+    { name = "张忠谦 (Zhang Zhongqian)", email = "2789632062@qq.com" },
+    { name = "李怀苑 (Li Huaiyuan)" },
+]
 dependencies = [
     "numpy>=1.22",
 ]
