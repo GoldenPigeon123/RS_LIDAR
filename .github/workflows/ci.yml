@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main, new_branch_2026]
+    branches: [main, "feat/*"]
   pull_request:
     branches: [main]
 
@@ -31,3 +31,4 @@ jobs:
           pip install --upgrade pip
           pip install ".[test]"
           pytest -v
+          rs-lidar info data/outdoor.pcap --lidar-type RSE1
