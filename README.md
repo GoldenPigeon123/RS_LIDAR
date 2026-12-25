@@ -25,7 +25,7 @@
 git clone https://github.com/PointCloudLibrary/pcl.git
 cd pcl
 mkdir build && cd build
-cmake .. -DCMAKE_BUILD_TYPE=Release -DCMAKE_GPU=ON && make -j4
+cmake -DCMAKE_BUILD_TYPE=RELEASE -DBUILD_apps=ON .. && make -j12
 ```
 
 #### VTK9.1
