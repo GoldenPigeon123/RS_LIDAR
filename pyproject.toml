@@ -4,15 +4,15 @@ build-backend = "scikit_build_core.build"
 
 [project]
 name = "rs-lidar"
-version = "1.0.0"
-description = "Lightweight, PCL-free Python and C++ reader for RoboSense LiDARs with zero-copy NumPy frames."
+version = "1.1.0"
+description = "Lightweight, PCL-free Python and C++ reader for RoboSense LiDARs with zero-copy NumPy frames and optional IMU."
 readme = "README.md"
 requires-python = ">=3.9"
 license = { text = "BSD-3-Clause" }
 dependencies = [
     "numpy>=1.22",
 ]
-keywords = ["robosense", "lidar", "pointcloud", "numpy", "robotics"]
+keywords = ["robosense", "lidar", "pointcloud", "imu", "numpy", "robotics", "slam"]
 classifiers = [
     "Development Status :: 4 - Beta",
     "License :: OSI Approved :: BSD License",
@@ -20,6 +20,14 @@ classifiers = [
     "Programming Language :: Python :: 3",
     "Topic :: Scientific/Engineering :: Robotics",
 ]
+
+[project.urls]
+Homepage = "https://github.com/GoldenPigeon123/RS_LIDAR"
+Repository = "https://github.com/GoldenPigeon123/RS_LIDAR"
+Issues = "https://github.com/GoldenPigeon123/RS_LIDAR/issues"
+
+[project.scripts]
+rs-lidar = "rs_lidar.cli:main"
 
 [project.optional-dependencies]
 viz = ["open3d>=0.18", "rerun-sdk>=0.19"]

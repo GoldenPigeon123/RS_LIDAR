@@ -7,11 +7,12 @@ from ._rs_lidar import (
     DeviceInfo,
     DeviceStatus,
     Frame,
+    ImuData,
     LidarReader as _LidarReader,
     ReaderConfig,
 )
 
-__version__ = "1.0.0"
+__version__ = "1.1.0"
 
 SUPPORTED_LIDAR_TYPES = (
     "RS16",
@@ -51,26 +52,42 @@ class LidarReader:
         pcap: Optional[Union[str, Path]] = None,
         msop_port: int = 6699,
         difop_port: int = 7788,
+        imu_port: int = 0,
+        host_address: str = "0.0.0.0",
+        group_address: str = "0.0.0.0",
+        use_vlan: bool = False,
+        use_lidar_clock: bool = False,
+        socket_recv_buf: int = 106496,
         frame_id: str = "rslidar",
         pcap_rate: float = 1.0,
         pcap_repeat: bool = False,
         min_distance: float = 0.0,
         max_distance: float = 0.0,
         drop_invalid: bool = True,
+        include_ring_time: bool = False,
         max_queue_size: int = 16,
+        max_imu_queue_size: int = 256,
     ) -> None:
         cfg = ReaderConfig()
         cfg.lidar_type = lidar_type
         cfg.pcap_path = str(pcap) if pcap is not None else ""
         cfg.msop_port = msop_port
         cfg.difop_port = difop_port
+        cfg.imu_port = imu_port
+        cfg.host_address = host_address
+        cfg.group_address = group_address
+        cfg.use_vlan = use_vlan
+        cfg.use_lidar_clock = use_lidar_clock
+        cfg.socket_recv_buf = socket_recv_buf
         cfg.frame_id = frame_id
         cfg.pcap_rate = pcap_rate
         cfg.pcap_repeat = pcap_repeat
         cfg.min_distance = min_distance
         cfg.max_distance = max_distance
         cfg.drop_invalid = drop_invalid
+        cfg.include_ring_time = include_ring_time
         cfg.max_queue_size = max_queue_size
+        cfg.max_imu_queue_size = max_imu_queue_size
         self._config = cfg
         self._reader = _LidarReader(cfg)
 
@@ -98,6 +115,9 @@ class LidarReader:
 
     def read(self, timeout_ms: int = 1000) -> Optional[Frame]:
         return self._reader.read(timeout_ms)
+
+    def read_imu(self, timeout_ms: int = 1000) -> Optional[ImuData]:
+        return self._reader.read_imu(timeout_ms)
 
     def device_info(self) -> Optional[DeviceInfo]:
         return self._reader.device_info()
@@ -129,6 +149,7 @@ __all__ = [
     "LidarReader",
     "ReaderConfig",
     "Frame",
+    "ImuData",
     "DeviceInfo",
     "DeviceStatus",
 ]
