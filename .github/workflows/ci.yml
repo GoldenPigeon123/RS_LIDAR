@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+    branches: [main, new_branch_2026]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-22.04
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+
+      - name: Install system dependencies
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libpcap-dev cmake g++
+
+      - name: Build and run C++ example
+        run: |
+          cmake -B build -DRS_LIDAR_BUILD_EXAMPLES=ON -DRS_LIDAR_BUILD_PYTHON=OFF
+          cmake --build build -j$(nproc)
+          ./build/read_pcap data/outdoor.pcap RSE1
+
+      - name: Build Python package and run tests
+        run: |
+          pip install --upgrade pip
+          pip install ".[test]"
+          pytest -v
